@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Corporation – Three-statement model</title>
+<meta name="description" content="Educational three-statement financial model of Microsoft Corporation (NASDAQ: MSFT), FY2023A to FY2031E, with Best, Base and Worst cases. By Akshay Khadsinge.">
+<meta name="author" content="Akshay Khadsinge">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #F1F2EC; --card: #FFFFFF; --ink: #16241F; --mut: #5B6B60; --line: #D9DCD1;
+  --accent: #2F6B4F; --accent-soft: #E3ECE5; --brass: #8A6D1F; --brass-bg: #F1EAD4; --neg: #A4442F; --ok: #2F6B4F;
+  --bar: #16241F; --bar-ink: #E9EAE3;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --fcst: rgba(47,107,85,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --paper: #141a17; --card: #1b2320; --ink: #e8e6df; --mut: #9aa59f; --line: #2e3833;
+    --accent: #7fbf9f; --brass: #d2b26a; --brass-bg: #2a2619; --neg: #e08a72; --ok: #7fbf9f;
+    --bar: #0d1210; --bar-ink: #e8e6df;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --fcst: rgba(127,191,159,.07);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141a17; --card: #1b2320; --ink: #e8e6df; --mut: #9aa59f; --line: #2e3833;
+  --accent: #7fbf9f; --brass: #d2b26a; --brass-bg: #2a2619; --neg: #e08a72; --ok: #7fbf9f;
+  --bar: #0d1210; --bar-ink: #e8e6df;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --fcst: rgba(127,191,159,.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+.tick { position: sticky; top: 0; z-index: 10; background: var(--bar); color: var(--bar-ink); font: 12px/1 "IBM Plex Mono", monospace; letter-spacing: .02em; }
+.tick .in { max-width: 860px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 18px; flex-wrap: wrap; }
+.tick b { color: var(--brass); font-weight: 500; }
+main { max-width: 860px; margin: 0 auto; padding: 0 20px 40px; }
+.cover { padding: 44px 0 20px; }
+.eyebrow { font: 500 12px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+h1 { font: 600 38px/1.15 "Source Serif 4", Georgia, serif; margin: 10px 0 12px; letter-spacing: -.01em; }
+h2 { font: 600 26px/1.2 "Source Serif 4", Georgia, serif; margin: 0 0 14px; }
+h3 { font: 600 17px/1.3 "Source Serif 4", Georgia, serif; margin: 26px 0 8px; }
+.sub { color: var(--mut); font-size: 17px; margin: 0 0 14px; }
+.by { font: 13px "IBM Plex Mono", monospace; color: var(--mut); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.pills span { font: 500 11.5px "IBM Plex Mono", monospace; border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; color: var(--mut); background: var(--card); }
+.kfs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 8px; background: var(--card); margin: 26px 0 18px; overflow: hidden; }
+.kf { padding: 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.kf:nth-child(3n) { border-right: 0; } .kf:nth-last-child(-n+3) { border-bottom: 0; }
+.kf .k { font: 500 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); }
+.kf .v { font: 500 24px/1.3 "IBM Plex Mono", monospace; margin-top: 4px; }
+.kf .s { font-size: 12.5px; color: var(--mut); }
+.disc { background: var(--brass-bg); border-left: 3px solid var(--brass); padding: 12px 16px; font-size: 13.5px; border-radius: 0 6px 6px 0; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 22px 0 8px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.5px; }
+nav.toc a { color: var(--ink); text-decoration: none; } nav.toc a:hover { color: var(--accent); }
+nav.toc b { font: 500 12px "IBM Plex Mono", monospace; color: var(--accent); margin-right: 4px; }
+section { padding: 38px 0 6px; scroll-margin-top: 44px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px; }
+.sec-num { font: 500 13px "IBM Plex Mono", monospace; color: var(--accent); letter-spacing: .06em; }
+.sec-head h2 { margin: 0; }
+.model-panel { border: 1px solid var(--line); border-radius: 8px; background: var(--card); margin: 10px 0 16px; }
+.model-sheet { display: grid; grid-template-columns: 170px 1fr; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.model-sheet:last-child { border-bottom: 0; }
+.model-sheet .nm { font: 500 13px "IBM Plex Mono", monospace; }
+.model-sheet .ds { color: var(--mut); }
+.contact { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 14px "IBM Plex Mono", monospace; }
+.copybtn { display: inline-block; border: 1px solid var(--accent); color: var(--accent); background: var(--card); border-radius: 6px; padding: 6px 12px; font: 500 13px "IBM Plex Sans", sans-serif; cursor: pointer; text-decoration: none; }
+.copybtn:hover { background: var(--accent-soft); }
+.copybtn.solid { background: var(--accent); color: #fff; border-color: var(--accent); }
+p { margin: 0 0 12px; }
+a { color: var(--accent); }
+.tw { overflow-x: auto; margin: 12px 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 11.5px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); text-align: right; white-space: nowrap; background: var(--card); }
+thead th:first-child, tbody th { text-align: left; font-weight: 400; }
+td { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 13px; white-space: nowrap; }
+td.l { text-align: left; white-space: normal; font-family: "IBM Plex Sans", sans-serif; }
+thead th.l { text-align: left; }
+td.sc { min-width: 150px; }
+td.basis { color: var(--mut); font-size: 12.5px; min-width: 240px; }
+tr.tot th, tr.tot td { font-weight: 600; }
+tr.sub th, tr.sub td { color: var(--mut); font-size: 12.5px; }
+tr.grp th { font: 600 12px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); padding-top: 14px; }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+.neg { color: var(--neg); } .ok { color: var(--ok); font-weight: 600; } .mut { color: var(--mut); }
+.cap { font-size: 12.5px; color: var(--mut); margin: 4px 0 18px; }
+.fig { border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 14px 14px 6px; margin: 14px 0 4px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .base { stroke: var(--mut); stroke-width: 1; }
+.chart .ax { fill: var(--mut); font: 11px "IBM Plex Mono", monospace; }
+.chart .lab { fill: var(--ink); font: 500 11.5px "IBM Plex Mono", monospace; }
+.chart .fcst { fill: var(--fcst); }
+.chart g.bar:hover rect[fill^="var"] { opacity: .85; }
+.chart .hit:hover { fill: var(--fcst); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--mut); margin: 0 0 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+ul.checks { list-style: none; padding: 0; margin: 8px 0; }
+ul.checks li { padding: 6px 0 6px 64px; position: relative; border-bottom: 1px solid var(--line); font-size: 14px; }
+ul.checks li::before { content: "PASS"; position: absolute; left: 0; top: 7px; font: 600 11px "IBM Plex Mono", monospace; color: var(--ok); border: 1px solid var(--ok); border-radius: 4px; padding: 1px 6px; }
+.dl { display: inline-block; margin: 8px 0 14px; padding: 10px 16px; border-radius: 6px; background: var(--accent); color: var(--paper); text-decoration: none; font: 500 14px "IBM Plex Sans", sans-serif; }
+.dl:hover { opacity: .9; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.box { border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 12px 16px; font-size: 14px; }
+.box b { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 13px; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 14px; font-size: 12.5px; color: var(--mut); }
+@media (max-width: 640px) {
+  h1 { font-size: 30px; }
+  .kfs { grid-template-columns: repeat(2, 1fr); }
+  .kf:nth-child(3n) { border-right: 1px solid var(--line); } .kf:nth-child(2n) { border-right: 0; }
+  .kf:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); } .kf:nth-last-child(-n+2) { border-bottom: 0; }
+  .cols { grid-template-columns: 1fr; }
+}
+@media print { .tick { position: static; } }
+</style>
+</head>
+<body>
+<div class="tick"><div class="in"><span><b>NASDAQ: MSFT</b></span><span>Consolidated · FY26</span><span>FY23A–FY31E</span><span>Information cut-off <b>28-Oct-2026</b></span></div></div>
+<main>
+
+<header class="cover">
+  <div class="eyebrow">Three-Statement Financial Model <span>·</span> Educational Project</div>
+  <h1>Cloud growth carries the forecast; capex is the swing factor.</h1>
+  <p class="sub">An integrated income statement, balance sheet and cash flow model of Microsoft, built from its annual reports, with four years of history, five years of forecasts and three scenarios driven by one switch.</p>
+  <div class="by"><strong>Akshay Khadsinge</strong> · 28-Oct-2026 cut-off</div>
+  <div class="pills"><span>No rating issued</span><span>No target price</span><span>No valuation</span><span>Primary sources only</span></div>
+</header>
+
+<div class="kfs"><div class="kf"><div class="k">FY26 revenue</div><div class="v">$331.8bn</div><div class="s">+17.8% year on year</div></div><div class="kf"><div class="k">FY26 operating margin</div><div class="v">46.8%</div><div class="s">Operating income $155.2bn</div></div><div class="kf"><div class="k">FY31E revenue, Base case</div><div class="v">$711.6bn</div><div class="s">16.5% a year from FY26</div></div><div class="kf"><div class="k">FY31E diluted EPS, Base case</div><div class="v">$36.40</div><div class="s">FY26: $17.95</div></div><div class="kf"><div class="k">FY27E capex, Base case</div><div class="v">$148.7bn</div><div class="s">38% of revenue</div></div><div class="kf"><div class="k">FY31E revenue range</div><div class="v">$657–767bn</div><div class="s">Worst to Best case</div></div></div>
+
+<div class="disc"><b>Disclosures.</b> Independent educational project using only Microsoft's own reports and releases published on or before 28-Oct-2026. It is not investment research or advice. Every forecast is my own assumption and will differ from actual results. I am not affiliated with Microsoft.</div>
+
+<nav class="toc">
+  <a href="#s1"><b>01</b>What this model does</a>
+  <a href="#s2"><b>02</b>Business and segments</a>
+  <a href="#s3"><b>03</b>History, FY23–FY26</a>
+  <a href="#s4"><b>04</b>Assumptions and scenarios</a>
+  <a href="#s5"><b>05</b>Base-case forecast</a>
+  <a href="#s6"><b>06</b>The model, integrity checks and sources</a>
+</nav>
+
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>What this model does</h2></div>
+  <p>The workbook links Microsoft's three financial statements so that every forecast flows through consistently: revenue and costs build net income, net income and working capital build cash from operations, and cash closes the balance sheet. It covers FY2023 to FY2026 as reported and forecasts FY2027 to FY2031.</p>
+  <p>All forecast drivers sit on one Assumption Sheet, each with a short note explaining the number and where it comes from. A single cell switches the whole model between a Best, Base and Worst case. The model stops at the forecast: it does not value the shares.</p>
+  <div class="cols">
+    <div class="box"><b>Inputs</b><br>Segment growth and cost ratios, operating expenses, tax, interest, capex, depreciation, working capital, dividends, buybacks and debt repayments.</div>
+    <div class="box"><b>Outputs</b><br>Income statement, balance sheet and cash flow statement for every year, plus a cover page with key figures and model checks.</div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Business and segments</h2></div>
+  <p>Microsoft reported three segments through FY2026. <b>Productivity and Business Processes</b> covers Microsoft 365, LinkedIn and Dynamics. <b>Intelligent Cloud</b> covers Azure and server products. <b>More Personal Computing</b> covers Windows, devices, Xbox and search advertising. Intelligent Cloud has become the growth engine, rising from 34% of revenue in FY23 to 41.5% in FY26.</p>
+  <div class="tw"><table><thead><tr><th>US$ millions</th><th>FY23A</th><th>FY24A</th><th>FY25A</th><th>FY26A</th></tr></thead><tr class=""><th>Productivity and Business Processes</th><td>94,151</td><td>106,820</td><td>120,810</td><td>139,996</td></tr><tr class="sub"><th>&nbsp;&nbsp;Growth</th><td>–</td><td>13.5%</td><td>13.1%</td><td>15.9%</td></tr><tr class=""><th>Intelligent Cloud</th><td>72,944</td><td>87,464</td><td>106,265</td><td>137,791</td></tr><tr class="sub"><th>&nbsp;&nbsp;Growth</th><td>–</td><td>19.9%</td><td>21.5%</td><td>29.7%</td></tr><tr class=""><th>More Personal Computing</th><td>44,820</td><td>50,838</td><td>54,649</td><td>54,052</td></tr><tr class="sub"><th>&nbsp;&nbsp;Growth</th><td>–</td><td>13.4%</td><td>7.5%</td><td><span class="neg">−1.1%</span></td></tr><tr class="tot"><th>Total revenue</th><td>211,915</td><td>245,122</td><td>281,724</td><td>331,839</td></tr><tr class="sub"><th>Intelligent Cloud share of revenue</th><td>34.4%</td><td>35.7%</td><td>37.7%</td><td>41.5%</td></tr></table></div>
+  <p class="cap">Source: Microsoft annual reports, segment note (FY2023–FY2026, as recast in the 2025 and 2026 reports).</p>
+  <div class="fig"><div class="legend"><span><i style="background:var(--s2)"></i>Intelligent Cloud</span><span><i style="background:var(--s1)"></i>Productivity and Business Processes</span><span><i style="background:var(--s3)"></i>More Personal Computing</span></div><svg viewBox="0 0 760 330" role="img" aria-labelledby="c1t c1d" class="chart"><title id="c1t">Revenue by segment, FY23A to FY31E, Base case</title><desc id="c1d">Stacked bars. Intelligent Cloud grows from $72.9bn in FY23 to $379.3bn in FY31E and becomes the largest segment. Figures in the table in section 02 and 05.</desc><line x1="56" x2="744" y1="294.0" y2="294.0" class="grid"/><text x="48" y="298.0" class="ax" text-anchor="end">$0bn</text><line x1="56" x2="744" y1="225.5" y2="225.5" class="grid"/><text x="48" y="229.5" class="ax" text-anchor="end">$200bn</text><line x1="56" x2="744" y1="157.0" y2="157.0" class="grid"/><text x="48" y="161.0" class="ax" text-anchor="end">$400bn</text><line x1="56" x2="744" y1="88.5" y2="88.5" class="grid"/><text x="48" y="92.5" class="ax" text-anchor="end">$600bn</text><line x1="56" x2="744" y1="20.0" y2="20.0" class="grid"/><text x="48" y="24.0" class="ax" text-anchor="end">$800bn</text><rect x="361.8" y="20" width="382.2" height="274" class="fcst"/><text x="367.8" y="32" class="ax">Forecast (Base case)</text><g class="bar"><title>FY23A
+More Personal Computing: $44.8bn
+Productivity and Business Processes: $94.2bn
+Intelligent Cloud: $72.9bn
+Total: $211.9bn</title><rect x="72.8" y="278.6" width="42.8" height="13.4" rx="0" fill="var(--s3)"/><rect x="72.8" y="246.4" width="42.8" height="30.2" rx="0" fill="var(--s1)"/><rect x="72.8" y="221.4" width="42.8" height="23.0" rx="3" fill="var(--s2)"/><rect x="56.0" y="20" width="76.4" height="274" fill="transparent"/></g><text x="94.2" y="310" class="ax" text-anchor="middle">FY23A</text><g class="bar"><title>FY24A
+More Personal Computing: $50.8bn
+Productivity and Business Processes: $106.8bn
+Intelligent Cloud: $87.5bn
+Total: $245.1bn</title><rect x="149.3" y="276.6" width="42.8" height="15.4" rx="0" fill="var(--s3)"/><rect x="149.3" y="240.0" width="42.8" height="34.6" rx="0" fill="var(--s1)"/><rect x="149.3" y="210.0" width="42.8" height="28.0" rx="3" fill="var(--s2)"/><rect x="132.4" y="20" width="76.4" height="274" fill="transparent"/></g><text x="170.7" y="310" class="ax" text-anchor="middle">FY24A</text><g class="bar"><title>FY25A
+More Personal Computing: $54.6bn
+Productivity and Business Processes: $120.8bn
+Intelligent Cloud: $106.3bn
+Total: $281.7bn</title><rect x="225.7" y="275.3" width="42.8" height="16.7" rx="0" fill="var(--s3)"/><rect x="225.7" y="233.9" width="42.8" height="39.4" rx="0" fill="var(--s1)"/><rect x="225.7" y="197.5" width="42.8" height="34.4" rx="3" fill="var(--s2)"/><rect x="208.9" y="20" width="76.4" height="274" fill="transparent"/></g><text x="247.1" y="310" class="ax" text-anchor="middle">FY25A</text><g class="bar"><title>FY26A
+More Personal Computing: $54.1bn
+Productivity and Business Processes: $140.0bn
+Intelligent Cloud: $137.8bn
+Total: $331.8bn</title><rect x="302.2" y="275.5" width="42.8" height="16.5" rx="0" fill="var(--s3)"/><rect x="302.2" y="227.5" width="42.8" height="45.9" rx="0" fill="var(--s1)"/><rect x="302.2" y="180.3" width="42.8" height="45.2" rx="3" fill="var(--s2)"/><rect x="285.3" y="20" width="76.4" height="274" fill="transparent"/></g><text x="323.6" y="310" class="ax" text-anchor="middle">FY26A</text><text x="323.6" y="174.3" class="lab" text-anchor="middle">$332bn</text><g class="bar"><title>FY27E
+More Personal Computing: $54.1bn
+Productivity and Business Processes: $161.7bn
+Intelligent Cloud: $175.7bn
+Total: $391.4bn</title><rect x="378.6" y="275.5" width="42.8" height="16.5" rx="0" fill="var(--s3)"/><rect x="378.6" y="220.1" width="42.8" height="53.4" rx="0" fill="var(--s1)"/><rect x="378.6" y="159.9" width="42.8" height="58.2" rx="3" fill="var(--s2)"/><rect x="361.8" y="20" width="76.4" height="274" fill="transparent"/></g><text x="400.0" y="310" class="ax" text-anchor="middle">FY27E</text><g class="bar"><title>FY28E
+More Personal Computing: $54.6bn
+Productivity and Business Processes: $185.9bn
+Intelligent Cloud: $219.6bn
+Total: $460.1bn</title><rect x="455.0" y="275.3" width="42.8" height="16.7" rx="0" fill="var(--s3)"/><rect x="455.0" y="211.6" width="42.8" height="61.7" rx="0" fill="var(--s1)"/><rect x="455.0" y="136.4" width="42.8" height="73.2" rx="3" fill="var(--s2)"/><rect x="438.2" y="20" width="76.4" height="274" fill="transparent"/></g><text x="476.4" y="310" class="ax" text-anchor="middle">FY28E</text><g class="bar"><title>FY29E
+More Personal Computing: $55.1bn
+Productivity and Business Processes: $212.9bn
+Intelligent Cloud: $269.0bn
+Total: $537.1bn</title><rect x="531.5" y="275.1" width="42.8" height="16.9" rx="0" fill="var(--s3)"/><rect x="531.5" y="202.2" width="42.8" height="70.9" rx="0" fill="var(--s1)"/><rect x="531.5" y="110.1" width="42.8" height="90.1" rx="3" fill="var(--s2)"/><rect x="514.7" y="20" width="76.4" height="274" fill="transparent"/></g><text x="552.9" y="310" class="ax" text-anchor="middle">FY29E</text><g class="bar"><title>FY30E
+More Personal Computing: $56.0bn
+Productivity and Business Processes: $242.7bn
+Intelligent Cloud: $322.8bn
+Total: $621.5bn</title><rect x="607.9" y="274.8" width="42.8" height="17.2" rx="0" fill="var(--s3)"/><rect x="607.9" y="191.7" width="42.8" height="81.1" rx="0" fill="var(--s1)"/><rect x="607.9" y="81.1" width="42.8" height="108.6" rx="3" fill="var(--s2)"/><rect x="591.1" y="20" width="76.4" height="274" fill="transparent"/></g><text x="629.3" y="310" class="ax" text-anchor="middle">FY30E</text><g class="bar"><title>FY31E
+More Personal Computing: $56.8bn
+Productivity and Business Processes: $275.5bn
+Intelligent Cloud: $379.3bn
+Total: $711.6bn</title><rect x="684.4" y="274.5" width="42.8" height="17.5" rx="0" fill="var(--s3)"/><rect x="684.4" y="180.2" width="42.8" height="92.4" rx="0" fill="var(--s1)"/><rect x="684.4" y="50.3" width="42.8" height="127.9" rx="3" fill="var(--s2)"/><rect x="667.6" y="20" width="76.4" height="274" fill="transparent"/></g><text x="705.8" y="310" class="ax" text-anchor="middle">FY31E</text><text x="705.8" y="44.3" class="lab" text-anchor="middle">$712bn</text><line x1="56" x2="744" y1="294" y2="294" class="base"/></svg></div>
+  <p class="cap">Source: Microsoft annual reports (history); model, Base case (forecast). Hover over a bar for the split. From FY2027 Microsoft reports two segments (Agents and Infra; Devices and Consumer); this model keeps the three segments in the 2026 annual report.</p>
+</section>
+
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>History, FY23–FY26</h2></div>
+  <p>Revenue grew 57% in three years while operating margin widened from 41.8% to 46.8%, as operating expenses fell from 27.1% to 21.2% of revenue. The big change is investment: capex rose from 13% to 35% of revenue as Microsoft built AI datacenters, so free cash flow rose only modestly, from $59.5bn to $67.0bn, even though cash from operations more than doubled.</p>
+  <div class="tw"><table><thead><tr><th>US$ millions</th><th>FY23A</th><th>FY24A</th><th>FY25A</th><th>FY26A</th></tr></thead><tr class="tot"><th>Total revenue</th><td>211,915</td><td>245,122</td><td>281,724</td><td>331,839</td></tr><tr class="sub"><th>&nbsp;&nbsp;Growth</th><td>–</td><td>15.7%</td><td>14.9%</td><td>17.8%</td></tr><tr class=""><th>Gross margin %</th><td>68.9%</td><td>69.8%</td><td>68.8%</td><td>67.9%</td></tr><tr class=""><th>Operating expenses % of revenue</th><td>27.1%</td><td>25.1%</td><td>23.2%</td><td>21.2%</td></tr><tr class=""><th>Operating income</th><td>88,523</td><td>109,433</td><td>128,528</td><td>155,237</td></tr><tr class="sub"><th>&nbsp;&nbsp;Operating margin</th><td>41.8%</td><td>44.6%</td><td>45.6%</td><td>46.8%</td></tr><tr class=""><th>Net income</th><td>72,361</td><td>88,136</td><td>101,832</td><td>133,749</td></tr><tr class=""><th>Diluted EPS (US$)</th><td>9.68</td><td>11.80</td><td>13.64</td><td>17.95</td></tr><tr class=""><th>Cash from operations</th><td>87,582</td><td>118,548</td><td>136,162</td><td>182,935</td></tr><tr class=""><th>Capital expenditure</th><td><span class="neg">−28,107</span></td><td><span class="neg">−44,477</span></td><td><span class="neg">−64,551</span></td><td><span class="neg">−115,948</span></td></tr><tr class="sub"><th>&nbsp;&nbsp;Capex % of revenue</th><td>13.3%</td><td>18.1%</td><td>22.9%</td><td>34.9%</td></tr><tr class=""><th>Free cash flow (operations less capex)</th><td>59,475</td><td>74,071</td><td>71,611</td><td>66,987</td></tr><tr class=""><th>Cash and short-term investments</th><td>111,262</td><td>75,543</td><td>94,565</td><td>76,843</td></tr><tr class=""><th>Long-term debt incl. current portion</th><td>47,237</td><td>44,937</td><td>43,151</td><td>40,294</td></tr><tr class=""><th>Stockholders' equity</th><td>206,223</td><td>268,477</td><td>343,479</td><td>442,387</td></tr></table></div>
+  <p class="cap">Source: Microsoft 2023, 2025 and 2026 annual reports. Cash flow lines for FY24–FY25 use the restated figures in the 2026 report.</p>
+</section>
+
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Assumptions and scenarios</h2></div>
+  <p>The table lists the main drivers. The scenarios change segment growth, segment cost ratios and operating expenses; everything else is the same in all three cases. The workbook has the full set, with a note for each one.</p>
+  <div class="tw"><table class="drivers"><thead><tr><th>Driver</th><th>FY26A</th><th>Base FY27E → FY31E</th><th class="l">Best / Worst</th><th class="l">Why</th></tr></thead><tr class="grp"><th colspan="5">Revenue growth</th></tr><tr><th>Productivity and Business Processes</th><td>15.9%</td><td>15.5% → 13.5%</td><td class='l sc'>Best: 16.5% → 14.5%<br><span class='mut'>Worst: 14.5% → 12.5%</span></td><td class='l basis'>Grew 15.9% in FY26 on Microsoft 365 Commercial cloud (+17%), Dynamics 365 (+18%) and LinkedIn (+11%); slows as Copilot pricing gains are absorbed.</td></tr><tr><th>Intelligent Cloud</th><td>29.7%</td><td>27.5% → 17.5%</td><td class='l sc'>Best: 30.0% → 20.0%<br><span class='mut'>Worst: 25.0% → 15.0%</span></td><td class='l basis'>Grew 30% in FY26 with Azure +41%; Azure grew 48% in Q1 FY27. Slows as the business scales and AI capacity catches up with demand.</td></tr><tr><th>More Personal Computing</th><td>−1.1%</td><td>0.0% → 1.5%</td><td class='l sc'>Best: 1.0% → 2.5%<br><span class='mut'>Worst: −3.0% → 0.0%</span></td><td class='l basis'>Fell 1% in FY26; Devices and Consumer fell 3% in Q1 FY27. Search advertising offsets weaker hardware over time.</td></tr><tr class="grp"><th colspan="5">Cost of revenue (% of segment revenue)</th></tr><tr><th>Productivity and Business Processes</th><td>17.9%</td><td>18.0% → 17.0%</td><td class='l sc'>Best: 17.5% → 16.5%<br><span class='mut'>Worst: 18.5% → 17.5%</span></td><td class='l basis'>Stable at 17.9%–18.6% over FY23–FY26.</td></tr><tr><th>Intelligent Cloud</th><td>42.0%</td><td>42.0% → 44.0%</td><td class='l sc'>Best: 41.0% → 43.0%<br><span class='mut'>Worst: 43.0% → 45.0%</span></td><td class='l basis'>Rose every year, 33% to 42%, as AI datacenters are depreciated; heavy capex keeps it rising.</td></tr><tr><th>More Personal Computing</th><td>43.4%</td><td>43.0% → 39.0%</td><td class='l sc'>Best: 42.0% → 38.0%<br><span class='mut'>Worst: 44.0% → 40.0%</span></td><td class='l basis'>Fell every year, 55% to 43%, as lower-margin hardware shrinks.</td></tr><tr class="grp"><th colspan="5">Operating expenses (% of revenue)</th></tr><tr><th>Research and development</th><td>10.7%</td><td>11.0% → 11.0%</td><td class='l sc'>Best: 10.0% → 10.0%<br><span class='mut'>Worst: 12.0% → 12.0%</span></td><td class='l basis'>10.7% in FY26; kept slightly higher for AI research and talent.</td></tr><tr><th>Sales and marketing</th><td>8.0%</td><td>8.0% → 8.0%</td><td class='l sc'>Best: 7.0% → 7.0%<br><span class='mut'>Worst: 9.0% → 9.0%</span></td><td class='l basis'>Fell about 1 point a year to 8.0%; held as Copilot marketing rises.</td></tr><tr><th>General and administrative</th><td>2.4%</td><td>2.5% → 2.5%</td><td class='l sc'>Best: 2.0% → 2.0%<br><span class='mut'>Worst: 3.0% → 3.0%</span></td><td class='l basis'>Mostly fixed; small buffer for legal and regulatory costs.</td></tr><tr class="grp"><th colspan="5">Other drivers</th></tr><tr><th>Effective tax rate</th><td>19.4%</td><td>18.5% → 18.5%</td><td class='l sc'><span class='mut'>Same in all cases</span></td><td class='l basis'>FY24–FY26 average about 18.4%; minimum-tax changes are an upside risk.</td></tr><tr><th>Capex (% of revenue)</th><td>34.9%</td><td>38.0% → 34.0%</td><td class='l sc'><span class='mut'>Same in all cases</span></td><td class='l basis'>FY26 capex $115.9bn (35% of revenue); management guided about $175bn for calendar 2026 incl. finance leases.</td></tr><tr><th>D&amp;A (% of opening fixed assets and intangibles)</th><td>16.9%</td><td>17.0% → 18.0%</td><td class='l sc'><span class='mut'>Same in all cases</span></td><td class='l basis'>16.9% in FY26; rises as short-lived servers and GPUs grow.</td></tr><tr><th>Accounts receivable (% of revenue)</th><td>24.4%</td><td>24.5% → 24.5%</td><td class='l sc'><span class='mut'>Same in all cases</span></td><td class='l basis'>Within the FY23–FY26 range of 23%–25%.</td></tr><tr><th>Short-term unearned revenue (% of revenue)</th><td>22.0%</td><td>21.5% → 20.0%</td><td class='l sc'><span class='mut'>Same in all cases</span></td><td class='l basis'>Falls as usage-billed Azure grows faster than upfront licences.</td></tr><tr><th>Share repurchases (US$ millions)</th><td>22,271</td><td>25,000 → 35,000</td><td class='l sc'><span class='mut'>Same in all cases</span></td><td class='l basis'>FY26 $22.3bn; assumes new programmes beyond the $40.6bn left on the current one.</td></tr><tr><th>Dividend per share growth</th><td>9.6%</td><td>10.0% → 10.0%</td><td class='l sc'><span class='mut'>Same in all cases</span></td><td class='l basis'>In line with about 10% raises in each of the last three years.</td></tr></table></div>
+  <p class="cap">Source: Assumption Sheet. Arrows show the FY2027E and FY2031E values, based on Microsoft 2026 annual report; Q4 FY2026 earnings call (29 July 2026); Q1 FY2027 results (28 October 2026).</p>
+  <h3>Scenario outcomes</h3>
+  <div class="tw"><table><thead><tr><th>FY2031E</th><th>Best</th><th>Base</th><th>Worst</th></tr></thead><tr><th>Total revenue (US$ bn)</th><td>767.1</td><td>711.6</td><td>656.7</td></tr><tr><th>Revenue CAGR FY26–FY31</th><td>18.2%</td><td>16.5%</td><td>14.6%</td></tr><tr><th>Operating margin</th><td>48.3%</td><td>45.4%</td><td>42.4%</td></tr><tr><th>Net income (US$ bn)</th><td>310.9</td><td>269.9</td><td>232.1</td></tr><tr><th>Diluted EPS (US$)</th><td>41.93</td><td>36.40</td><td>31.30</td></tr><tr><th>Cash and short-term investments (US$ bn)</th><td>511.2</td><td>412.9</td><td>321.6</td></tr></table></div>
+  <p class="cap">Source: model, all three cases. The Worst case assumes slower AI demand and an overbuilt datacenter footprint; the Best case assumes capacity is no constraint and Copilot sells faster.</p>
+</section>
+
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Base-case forecast</h2></div>
+  <p>Revenue grows 16.5% a year to $711.6bn in FY2031, led by Intelligent Cloud. Operating margin drifts down from 46.8% to 45.4% because cloud cost of revenue keeps rising as new capacity is depreciated. Capex stays between 34% and 38% of revenue, yet free cash flow still roughly triples, and with buybacks of $25–35bn a year the cash pile builds to about $413bn by FY2031.</p>
+  <div class="fig"><div class="legend"><span><i style="background:var(--s1)"></i>Operating margin</span><span><i style="background:var(--s2)"></i>Capex / revenue</span></div><svg viewBox="0 0 760 300" role="img" aria-labelledby="c2t c2d" class="chart"><title id="c2t">Operating margin and capex as a share of revenue, FY23A to FY31E, Base case</title><desc id="c2d">Operating margin stays between 41.8% and 46.8%. Capex rises from 13.3% of revenue in FY23 to 38% in FY27E, then eases to 34%.</desc><line x1="56" x2="560" y1="264.0" y2="264.0" class="grid"/><text x="48" y="268.0" class="ax" text-anchor="end">0%</text><line x1="56" x2="560" y1="215.2" y2="215.2" class="grid"/><text x="48" y="219.2" class="ax" text-anchor="end">10%</text><line x1="56" x2="560" y1="166.4" y2="166.4" class="grid"/><text x="48" y="170.4" class="ax" text-anchor="end">20%</text><line x1="56" x2="560" y1="117.6" y2="117.6" class="grid"/><text x="48" y="121.6" class="ax" text-anchor="end">30%</text><line x1="56" x2="560" y1="68.8" y2="68.8" class="grid"/><text x="48" y="72.8" class="ax" text-anchor="end">40%</text><line x1="56" x2="560" y1="20.0" y2="20.0" class="grid"/><text x="48" y="24.0" class="ax" text-anchor="end">50%</text><rect x="245.0" y="20" width="315.0" height="244" class="fcst"/><text x="251.0" y="32" class="ax">Forecast (Base case)</text><polyline points="56.0,60.1 119.0,46.1 182.0,41.4 245.0,35.7 308.0,38.2 371.0,40.9 434.0,40.4 497.0,43.4 560.0,42.7" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/><circle cx="56.0" cy="60.1" r="4" fill="var(--s1)" stroke="var(--paper)" stroke-width="2"/><circle cx="119.0" cy="46.1" r="4" fill="var(--s1)" stroke="var(--paper)" stroke-width="2"/><circle cx="182.0" cy="41.4" r="4" fill="var(--s1)" stroke="var(--paper)" stroke-width="2"/><circle cx="245.0" cy="35.7" r="4" fill="var(--s1)" stroke="var(--paper)" stroke-width="2"/><circle cx="308.0" cy="38.2" r="4" fill="var(--s1)" stroke="var(--paper)" stroke-width="2"/><circle cx="371.0" cy="40.9" r="4" fill="var(--s1)" stroke="var(--paper)" stroke-width="2"/><circle cx="434.0" cy="40.4" r="4" fill="var(--s1)" stroke="var(--paper)" stroke-width="2"/><circle cx="497.0" cy="43.4" r="4" fill="var(--s1)" stroke="var(--paper)" stroke-width="2"/><circle cx="560.0" cy="42.7" r="4" fill="var(--s1)" stroke="var(--paper)" stroke-width="2"/><text x="570.0" y="46.7" class="lab">Operating margin 45.4%</text><polyline points="56.0,199.3 119.0,175.5 182.0,152.2 245.0,93.5 308.0,78.6 371.0,83.4 434.0,88.3 497.0,93.2 560.0,98.1" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/><circle cx="56.0" cy="199.3" r="4" fill="var(--s2)" stroke="var(--paper)" stroke-width="2"/><circle cx="119.0" cy="175.5" r="4" fill="var(--s2)" stroke="var(--paper)" stroke-width="2"/><circle cx="182.0" cy="152.2" r="4" fill="var(--s2)" stroke="var(--paper)" stroke-width="2"/><circle cx="245.0" cy="93.5" r="4" fill="var(--s2)" stroke="var(--paper)" stroke-width="2"/><circle cx="308.0" cy="78.6" r="4" fill="var(--s2)" stroke="var(--paper)" stroke-width="2"/><circle cx="371.0" cy="83.4" r="4" fill="var(--s2)" stroke="var(--paper)" stroke-width="2"/><circle cx="434.0" cy="88.3" r="4" fill="var(--s2)" stroke="var(--paper)" stroke-width="2"/><circle cx="497.0" cy="93.2" r="4" fill="var(--s2)" stroke="var(--paper)" stroke-width="2"/><circle cx="560.0" cy="98.1" r="4" fill="var(--s2)" stroke="var(--paper)" stroke-width="2"/><text x="570.0" y="102.1" class="lab">Capex / revenue 34.0%</text><rect x="24.5" y="20" width="63.0" height="244" fill="transparent" class="hit"><title>FY23A
+Operating margin: 41.8%
+Capex / revenue: 13.3%</title></rect><text x="56.0" y="280" class="ax" text-anchor="middle">FY23A</text><rect x="87.5" y="20" width="63.0" height="244" fill="transparent" class="hit"><title>FY24A
+Operating margin: 44.6%
+Capex / revenue: 18.1%</title></rect><text x="119.0" y="280" class="ax" text-anchor="middle">FY24A</text><rect x="150.5" y="20" width="63.0" height="244" fill="transparent" class="hit"><title>FY25A
+Operating margin: 45.6%
+Capex / revenue: 22.9%</title></rect><text x="182.0" y="280" class="ax" text-anchor="middle">FY25A</text><rect x="213.5" y="20" width="63.0" height="244" fill="transparent" class="hit"><title>FY26A
+Operating margin: 46.8%
+Capex / revenue: 34.9%</title></rect><text x="245.0" y="280" class="ax" text-anchor="middle">FY26A</text><rect x="276.5" y="20" width="63.0" height="244" fill="transparent" class="hit"><title>FY27E
+Operating margin: 46.3%
+Capex / revenue: 38.0%</title></rect><text x="308.0" y="280" class="ax" text-anchor="middle">FY27E</text><rect x="339.5" y="20" width="63.0" height="244" fill="transparent" class="hit"><title>FY28E
+Operating margin: 45.7%
+Capex / revenue: 37.0%</title></rect><text x="371.0" y="280" class="ax" text-anchor="middle">FY28E</text><rect x="402.5" y="20" width="63.0" height="244" fill="transparent" class="hit"><title>FY29E
+Operating margin: 45.8%
+Capex / revenue: 36.0%</title></rect><text x="434.0" y="280" class="ax" text-anchor="middle">FY29E</text><rect x="465.5" y="20" width="63.0" height="244" fill="transparent" class="hit"><title>FY30E
+Operating margin: 45.2%
+Capex / revenue: 35.0%</title></rect><text x="497.0" y="280" class="ax" text-anchor="middle">FY30E</text><rect x="528.5" y="20" width="63.0" height="244" fill="transparent" class="hit"><title>FY31E
+Operating margin: 45.4%
+Capex / revenue: 34.0%</title></rect><text x="560.0" y="280" class="ax" text-anchor="middle">FY31E</text><line x1="56" x2="560" y1="264" y2="264" class="base"/></svg></div>
+  <p class="cap">Source: Microsoft annual reports (history); model, Base case (forecast). Hover over a year for the values; both lines are shares of revenue, so they share one axis.</p>
+  <div class="tw"><table><thead><tr><th>US$ millions, Base case</th><th>FY26A</th><th>FY27E</th><th>FY28E</th><th>FY29E</th><th>FY30E</th><th>FY31E</th></tr></thead><tr class="tot"><th>Total revenue</th><td>331,839</td><td>391,431</td><td>460,147</td><td>537,066</td><td>621,504</td><td>711,604</td></tr><tr class="sub"><th>&nbsp;&nbsp;Growth</th><td>17.8%</td><td>18.0%</td><td>17.6%</td><td>16.7%</td><td>15.7%</td><td>14.5%</td></tr><tr class=""><th>Gross margin %</th><td>67.9%</td><td>67.8%</td><td>67.2%</td><td>67.3%</td><td>66.7%</td><td>66.9%</td></tr><tr class=""><th>Operating income</th><td>155,237</td><td>181,139</td><td>210,385</td><td>246,054</td><td>280,978</td><td>322,725</td></tr><tr class="sub"><th>&nbsp;&nbsp;Operating margin</th><td>46.8%</td><td>46.3%</td><td>45.7%</td><td>45.8%</td><td>45.2%</td><td>45.4%</td></tr><tr class=""><th>Net income</th><td>133,749</td><td>147,685</td><td>172,623</td><td>202,934</td><td>233,362</td><td>269,898</td></tr><tr class=""><th>Diluted EPS (US$)</th><td>17.95</td><td>19.84</td><td>23.21</td><td>27.31</td><td>31.44</td><td>36.40</td></tr><tr class="grp"><th colspan="7">Cash flow</th></tr><tr class=""><th>Cash from operations</th><td>182,935</td><td>232,157</td><td>271,920</td><td>324,378</td><td>375,548</td><td>436,632</td></tr><tr class=""><th>Capital expenditure</th><td><span class="neg">−115,948</span></td><td><span class="neg">−148,744</span></td><td><span class="neg">−170,254</span></td><td><span class="neg">−193,344</span></td><td><span class="neg">−217,526</span></td><td><span class="neg">−241,945</span></td></tr><tr class="tot"><th>Free cash flow</th><td>66,987</td><td>83,413</td><td>101,666</td><td>131,034</td><td>158,022</td><td>194,687</td></tr><tr class=""><th>Dividends</th><td><span class="neg">−26,445</span></td><td><span class="neg">−29,716</span></td><td><span class="neg">−32,655</span></td><td><span class="neg">−35,884</span></td><td><span class="neg">−39,433</span></td><td><span class="neg">−43,333</span></td></tr><tr class=""><th>Share repurchases</th><td><span class="neg">−22,271</span></td><td><span class="neg">−25,000</span></td><td><span class="neg">−27,500</span></td><td><span class="neg">−30,000</span></td><td><span class="neg">−32,500</span></td><td><span class="neg">−35,000</span></td></tr><tr class="grp"><th colspan="7">Balance sheet (30 June)</th></tr><tr class=""><th>Property and equipment, net</th><td>313,076</td><td>408,530</td><td>506,718</td><td>608,390</td><td>715,826</td><td>828,260</td></tr><tr class=""><th>Cash and short-term investments</th><td>76,843</td><td>98,291</td><td>141,802</td><td>206,950</td><td>295,039</td><td>412,892</td></tr><tr class=""><th>Long-term debt incl. current portion</th><td>40,294</td><td>31,044</td><td>31,044</td><td>29,043</td><td>29,043</td><td>28,543</td></tr><tr class=""><th>Stockholders' equity</th><td>442,387</td><td>551,839</td><td>683,333</td><td>842,254</td><td>1,028,679</td><td>1,248,573</td></tr><tr class=""><th>Balance check</th><td><span class="ok">OK</span></td><td><span class="ok">OK</span></td><td><span class="ok">OK</span></td><td><span class="ok">OK</span></td><td><span class="ok">OK</span></td><td><span class="ok">OK</span></td></tr></table></div>
+  <p class="cap">Source: model, Base case. Free cash flow = cash from operations less capital expenditure.</p>
+  <h3>What to watch</h3>
+  <p><b>Capex and cloud margins move together.</b> Every extra point of capex adds depreciation that lands in Intelligent Cloud cost of revenue. If AI demand slows, both growth and margins come under pressure at once, which is what the Worst case shows.</p>
+  <p><b>Capital returns look conservative.</b> The model keeps buybacks close to recent levels, so cash builds up. Higher buybacks would reduce share count and lift EPS.</p>
+</section>
+
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>The model, integrity checks and sources</h2></div>
+  <p>The workbook follows a standard colour code: inputs are blue, formulas black and links to another sheet green. The scenario selector is the yellow cell on the Assumption Sheet.</p>
+  <div class="model-panel">
+    <div class="model-sheet"><div class="nm">Cover</div><div class="ds">Author, dates, sources, contents, model checks and key figures for the selected case.</div></div>
+    <div class="model-sheet"><div class="nm">Assumption Sheet</div><div class="ds">Every forecast driver for the Best, Base and Worst cases, with the basis and source for each.</div></div>
+    <div class="model-sheet"><div class="nm">Income Statement</div><div class="ds">Segment revenue and cost of revenue, operating expenses, other income, tax, EPS and comprehensive income.</div></div>
+    <div class="model-sheet"><div class="nm">Balance Sheet</div><div class="ds">Assets, liabilities and equity at 30 June, with a balance check in every year.</div></div>
+    <div class="model-sheet"><div class="nm">Cash Flow Statement</div><div class="ds">Operating, financing and investing cash flows, reconciled to balance sheet cash.</div></div>
+  </div>
+  <a class="copybtn solid" href="https://raw.githubusercontent.com/AkshayKhadsinge/microsoft-3-statement-model/main/Microsoft%20Corporation%20-%20Financial%20Model.xlsx">Download .xlsx</a>
+  <h3>Integrity checks</h3>
+  <ul class="checks"><li>Balance sheet balances in every year, FY23A–FY31E, in all three cases (27 of 27).</li><li>Cash flow statement ending cash agrees to balance sheet cash in every year, in all three cases (27 of 27).</li><li>Historical cash flows (FY23–FY26) reproduce the reported change in cash from the annual reports.</li><li>Segment revenue adds up to total revenue in every year.</li><li>Historical income statement and balance sheet figures agree to the 2023, 2025 and 2026 annual reports.</li><li>No formula errors in the workbook; every forecast cell traces back to the Assumption Sheet.</li><li>One scenario selector (Assumption Sheet, cell B3) drives all three statements.</li><li>Interest income uses opening balances, so the model has no circular references.</li></ul>
+  <h3>Primary sources</h3>
+  <p>Microsoft Corporation annual reports for fiscal 2026, 2025 and 2023 (Form 10-K); the Q4 FY2026 earnings call (29 July 2026); and the Q1 FY2027 earnings release (28 October 2026), all from <a href="https://www.microsoft.com/en-us/investor" rel="noopener">Microsoft Investor Relations</a>. No third-party websites, broker research or news articles are used as data.</p>
+  <h3>Limitations</h3>
+  <p>The forecast keeps the three segments reported up to FY2026, so it will not map directly onto Microsoft's new two-segment reporting. Some balance sheet items (goodwill, leases, tax balances, short-term investments) are held flat, investment gains and losses are set to zero, and cash dividends are assumed equal to dividends declared. The model does not value the company.</p>
+  <h3>Contact</h3>
+  <p>Questions or feedback on the method are welcome.</p>
+  <div class="contact"><span id="em">akshay.khadsinge@gmail.com</span><button class="copybtn" type="button" onclick="copyEmail(this)">Copy email</button></div>
+</section>
+
+<footer>
+  <p><b>Independent educational project.</b> The views and assumptions here are my own and do not represent any employer. I receive no compensation related to this work. This is not a recommendation to buy or sell any security, not investment advice and not a research report. Microsoft is a trademark of Microsoft Corporation; this project is not affiliated with or endorsed by Microsoft.</p>
+  <p>© Akshay Khadsinge, 2026 · Information cut-off 28-Oct-2026</p>
+</footer>
+</main>
+<script>
+function copyEmail(btn) {
+  var t = document.getElementById("em").textContent;
+  var done = function () { var o = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = o; }, 1600); };
+  if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done, function () {}); }
+}
+</script>
+</body>
+</html>
